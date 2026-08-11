@@ -1,0 +1,1652 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Favourite Mono ♡</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    overflow-x:hidden;
+    font-family:"Trebuchet MS",Arial,sans-serif;
+    color:#705568;
+    background:
+    linear-gradient(135deg,#fff1f7,#f6efff,#eef8ff,#fff7ee);
+}
+
+/* BACKGROUND */
+
+.bg{
+    position:fixed;
+    inset:0;
+    z-index:-5;
+    overflow:hidden;
+}
+
+.glow{
+    position:absolute;
+    width:330px;
+    height:330px;
+    border-radius:50%;
+    filter:blur(80px);
+    opacity:.35;
+}
+
+.g1{background:#ffbfdc;top:-100px;left:-100px;}
+.g2{background:#d5c3ff;right:-120px;top:25%;}
+.g3{background:#bdeaff;left:20%;bottom:-150px;}
+
+.sparkle{
+    position:fixed;
+    pointer-events:none;
+    color:#df9dbb;
+    animation:sparkle 3s infinite ease-in-out;
+}
+
+@keyframes sparkle{
+    0%,100%{opacity:.15;transform:scale(.6);}
+    50%{opacity:1;transform:scale(1.2);}
+}
+
+/* SECTIONS */
+
+.part{
+    min-height:100vh;
+    min-height:100dvh;
+    padding:65px 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+}
+
+.hidden{
+    display:none!important;
+}
+
+.show{
+    animation:show .9s ease forwards;
+}
+
+@keyframes show{
+    from{
+        opacity:0;
+        transform:translateY(35px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+.container{
+    width:min(950px,100%);
+    text-align:center;
+}
+
+/* TEXT */
+
+.tag{
+    display:inline-block;
+    padding:8px 17px;
+    border-radius:30px;
+    background:rgba(255,255,255,.7);
+    color:#c47799;
+    font-size:11px;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+h1,h2{
+    font-family:Georgia,serif;
+    font-weight:normal;
+    color:#674c5d;
+}
+
+h1{
+    margin-top:20px;
+    font-size:clamp(48px,8vw,88px);
+    line-height:1.05;
+}
+
+h2{
+    margin-top:20px;
+    font-size:clamp(35px,6vw,65px);
+}
+
+h1 span,h2 span{
+    color:#dc8cab;
+    font-style:italic;
+}
+
+.text{
+    max-width:650px;
+    margin:25px auto;
+    line-height:1.9;
+    font-size:17px;
+}
+
+/* BUTTON */
+
+.next{
+    border:none;
+    margin-top:25px;
+    padding:14px 28px;
+    border-radius:40px;
+    cursor:pointer;
+    color:white;
+    background:linear-gradient(135deg,#eea4c4,#c6a7ed);
+    box-shadow:0 12px 30px rgba(205,125,170,.25);
+    transition:.3s;
+}
+
+.next:hover{
+    transform:translateY(-5px) scale(1.03);
+}
+
+/* PAGE 1 */
+
+.main-heart{
+    font-size:95px;
+    color:#eb9dbc;
+    animation:pulse 1.8s infinite;
+}
+
+@keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.13);}
+}
+
+.front-line{
+    font-family:Georgia,serif;
+    font-style:italic;
+    font-size:23px;
+    color:#bc7896;
+    margin:22px auto;
+}
+
+.front-small{
+    font-size:14px;
+    color:#987789;
+}
+
+/* CHOICES */
+
+.choices{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:18px;
+    margin:40px auto;
+}
+
+.choice{
+    width:180px;
+    min-height:145px;
+    border:none;
+    border-radius:28px;
+    background:rgba(255,255,255,.7);
+    color:#77586a;
+    cursor:pointer;
+    box-shadow:0 15px 35px rgba(140,100,150,.08);
+    transition:.35s;
+}
+
+.choice:hover{
+    transform:translateY(-10px) rotate(2deg);
+    background:#fff;
+}
+
+.choice b{
+    display:block;
+    margin-top:10px;
+}
+
+/* CARDS */
+
+.cards{
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:14px;
+}
+
+.card{
+    min-height:220px;
+    padding:20px 14px;
+    border-radius:25px;
+    background:rgba(255,255,255,.72);
+    border:1px solid rgba(255,255,255,.9);
+    cursor:pointer;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:.4s;
+    box-shadow:0 15px 40px rgba(130,90,140,.08);
+}
+
+.card:hover{
+    transform:translateY(-9px) rotate(-2deg);
+}
+
+.card-front{
+    text-align:center;
+}
+
+.card-front .emoji{
+    display:block;
+    font-size:38px;
+    margin-bottom:13px;
+}
+
+.card-secret{
+    display:none;
+    line-height:1.7;
+    font-family:Georgia,serif;
+    font-size:16px;
+    color:#80596d;
+}
+
+.card.open .card-front{
+    display:none;
+}
+
+.card.open .card-secret{
+    display:block;
+}
+
+/* HIDDEN FEELINGS */
+
+.feelings{
+    margin:45px auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    max-width:850px;
+}
+
+.feeling{
+    min-height:175px;
+    border-radius:30px;
+    padding:25px 18px;
+    background:rgba(255,255,255,.7);
+    cursor:pointer;
+    transition:.4s;
+    box-shadow:0 15px 40px rgba(130,90,140,.08);
+}
+
+.feeling:hover{
+    transform:translateY(-8px) rotate(1deg);
+}
+
+.feeling-icon{
+    font-size:50px;
+    margin-bottom:12px;
+}
+
+.feeling-title{
+    font-family:Georgia,serif;
+    font-size:19px;
+    color:#bc7595;
+}
+
+.feeling-secret{
+    display:none;
+    margin-top:12px;
+    line-height:1.7;
+}
+
+.feeling.open .feeling-secret{
+    display:block;
+}
+
+/* WORDS */
+
+.words{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:14px;
+    max-width:750px;
+    margin:40px auto;
+}
+
+.word{
+    padding:13px 21px;
+    border-radius:30px;
+    background:rgba(255,255,255,.7);
+    color:#bd7293;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.word:hover,
+.word.active{
+    background:#fff;
+    transform:scale(1.08);
+    box-shadow:0 10px 25px rgba(180,110,150,.12);
+}
+
+.word-result{
+    min-height:60px;
+    font-family:Georgia,serif;
+    font-size:24px;
+    color:#c57598;
+}
+
+/* LITTLE NOTES */
+
+.notes{
+    max-width:700px;
+    margin:40px auto;
+    display:flex;
+    flex-direction:column;
+    gap:13px;
+}
+
+.note{
+    padding:20px;
+    border-radius:22px;
+    background:rgba(255,255,255,.7);
+    text-align:left;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.note:hover{
+    transform:translateX(8px);
+}
+
+.note span{
+    color:#d083a5;
+}
+
+.note-hidden{
+    display:none;
+    padding-top:12px;
+    margin-top:10px;
+    border-top:1px dashed #e6bfd1;
+    line-height:1.7;
+}
+
+.note.open .note-hidden{
+    display:block;
+}
+
+/* HEART */
+
+.big-click-heart{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    margin:40px auto;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(255,255,255,.7);
+    cursor:pointer;
+    box-shadow:0 25px 60px rgba(190,110,150,.13);
+    transition:.5s;
+}
+
+.big-click-heart:hover{
+    transform:scale(1.08);
+}
+
+.big-click-heart div{
+    font-size:85px;
+    color:#e99ab9;
+}
+
+.heart-result{
+    min-height:70px;
+    font-family:Georgia,serif;
+    font-size:24px;
+    color:#c77598;
+}
+
+/* TYPING */
+
+.letter{
+    max-width:800px;
+    margin:auto;
+    padding:48px 38px;
+    border-radius:30px;
+    background:rgba(255,255,255,.75);
+    box-shadow:0 25px 70px rgba(130,90,140,.1);
+    text-align:left;
+}
+
+.letter-title{
+    text-align:center;
+    font-family:Georgia,serif;
+    color:#ca7d9d;
+    font-size:30px;
+    margin-bottom:30px;
+}
+
+.typing{
+    white-space:pre-line;
+    line-height:2;
+    min-height:500px;
+}
+
+/* LOCK */
+
+.lock-box{
+    max-width:650px;
+    margin:40px auto;
+    padding:50px 25px;
+    border-radius:35px;
+    background:rgba(255,255,255,.72);
+    box-shadow:0 25px 80px rgba(130,90,140,.12);
+}
+
+.lock-icon{
+    font-size:75px;
+    animation:lock 2s infinite;
+}
+
+@keyframes lock{
+    0%,100%{transform:rotate(-4deg);}
+    50%{transform:rotate(4deg);}
+}
+
+.password{
+    width:min(400px,90%);
+    padding:15px 20px;
+    margin-top:20px;
+    border:2px solid #e8bfd1;
+    border-radius:30px;
+    outline:none;
+    text-align:center;
+    color:#705568;
+    background:#fffafd;
+}
+
+.lock-message{
+    margin-top:15px;
+    min-height:25px;
+    color:#c67597;
+}
+
+/* FINAL */
+
+.final{
+    background:linear-gradient(180deg,#fff0f7,#f3ecff,#eef9ff);
+}
+
+.monkey{
+    font-size:110px;
+    animation:monkey 3s ease-in-out infinite;
+}
+
+@keyframes monkey{
+    0%,100%{transform:translateY(0) rotate(-3deg);}
+    50%{transform:translateY(-15px) rotate(3deg);}
+}
+
+.final-message{
+    max-width:760px;
+    margin:30px auto;
+    font-family:Georgia,serif;
+    font-size:20px;
+    line-height:1.9;
+}
+
+.final-message .big{
+    display:block;
+    margin-top:30px;
+    font-size:clamp(42px,8vw,75px);
+    color:#dd89aa;
+    font-style:italic;
+}
+
+.flowers{
+    font-size:50px;
+    margin-top:25px;
+}
+
+/* MOBILE */
+
+@media(max-width:700px){
+
+    .cards{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .feelings{
+        grid-template-columns:1fr;
+    }
+
+    .letter{
+        padding:35px 20px;
+    }
+}
+
+@media(max-width:470px){
+
+    .cards{
+        grid-template-columns:1fr;
+    }
+
+    .choice{
+        width:100%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+    <div class="glow g1"></div>
+    <div class="glow g2"></div>
+    <div class="glow g3"></div>
+</div>
+
+<div id="sparkles"></div>
+
+
+<!-- =====================================================
+     1 — FRONT PAGE
+===================================================== -->
+
+<section class="part" id="p1">
+
+<div class="container">
+
+<div class="main-heart">♡</div>
+
+<div class="tag">for someone very special</div>
+
+<h1>
+just
+<span>you.</span>
+</h1>
+
+<div class="front-line">
+"some people just feel like home."
+</div>
+
+<p class="front-small">
+and somehow... you became one of those people.
+</p>
+
+<button class="next" onclick="go('p2')">
+come a little closer ♡
+</button>
+
+</div>
+</section>
+
+
+<!-- =====================================================
+     2 — CHOICE
+===================================================== -->
+
+<section class="part hidden" id="p2">
+
+<div class="container">
+
+<div class="tag">a tiny question</div>
+
+<h2>
+what are you
+<span>to me?</span>
+</h2>
+
+<p class="text">
+Don't think too much.
+Just pick the one that feels
+a little more like you.
+</p>
+
+<div class="choices">
+
+<button class="choice" onclick="choice('wrong')">
+🌙
+<b>a beautiful stranger</b>
+</button>
+
+<button class="choice" onclick="choice('right')">
+🫶
+<b>my favourite person</b>
+</button>
+
+<button class="choice" onclick="choice('wrong')">
+☁️
+<b>just someone</b>
+</button>
+
+</div>
+
+<p id="choiceResult"></p>
+
+</div>
+</section>
+
+
+<!-- =====================================================
+     3 — FIVE ROMANTIC CARDS
+===================================================== -->
+
+<section class="part hidden" id="p3">
+
+<div class="container">
+
+<div class="tag">don't open them together</div>
+
+<h2>
+five little
+<span>confessions.</span>
+</h2>
+
+<p class="text">
+Each card has something I don't always
+say out loud.
+So click slowly. ♡
+</p>
+
+<div class="cards">
+
+<div class="card" onclick="card(this)">
+<div class="card-front">
+<span class="emoji">🌷</span>
+<b>open when curious</b>
+</div>
+<div class="card-secret">
+I like the way you make me feel
+comfortable enough to be completely
+myself around you.
+</div>
+</div>
+
+<div class="card" onclick="card(this)">
+<div class="card-front">
+<span class="emoji">🪽</span>
+<b>open when smiling</b>
+</div>
+<div class="card-secret">
+There are conversations with you
+that I remember simply because
+they made an ordinary day feel beautiful.
+</div>
+</div>
+
+<div class="card" onclick="card(this)">
+<div class="card-front">
+<span class="emoji">🎀</span>
+<b>open when shy</b>
+</div>
+<div class="card-secret">
+Sometimes I miss talking to you
+before I even realise
+that I'm missing you.
+</div>
+</div>
+
+<div class="card" onclick="card(this)">
+<div class="card-front">
+<span class="emoji">🌙</span>
+<b>open at midnight</b>
+</div>
+<div class="card-secret">
+If I could keep one feeling forever,
+it would be the comfort I feel
+when I know you're there.
+</div>
+</div>
+
+<div class="card" onclick="card(this)">
+<div class="card-front">
+<span class="emoji">💗</span>
+<b>the real one</b>
+</div>
+<div class="card-secret">
+You are not just someone I care about.
+You've quietly become someone
+my heart looks for.
+</div>
+</div>
+
+</div>
+
+<button class="next" onclick="go('p4')">
+there's something hidden next... ✨
+</button>
+
+</div>
+</section>
+
+
+<!-- =====================================================
+     4 — NEW HIDDEN DETAILS
+===================================================== -->
+
+<section class="part hidden" id="p4">
+
+<div class="container">
+
+<div class="tag">things I notice</div>
+
+<h2>
+little things about
+<span>you.</span>
+</h2>
+
+<p class="text">
+Some things are easy to notice.
+Some are not.
+
+Tap each little symbol
+to discover what I secretly think.
+</p>
+
+<div class="feelings">
+
+<div class="feeling" onclick="feeling(this)">
+<div class="feeling-icon">💎</div>
+<div class="feeling-title">your heart</div>
+<div class="feeling-secret">
+Your heart is softer than you let
+people believe.
+
+And honestly...
+
+that's one of the things
+I adore about you.
+</div>
+</div>
+
+<div class="feeling" onclick="feeling(this)">
+<div class="feeling-icon">😊</div>
+<div class="feeling-title">your smile</div>
+<div class="feeling-secret">
+Your smile has this unfair little
+habit of making everything around
+it feel lighter.
+</div>
+</div>
+
+<div class="feeling" onclick="feeling(this)">
+<div class="feeling-icon">👀</div>
+<div class="feeling-title">your eyes</div>
+<div class="feeling-secret">
+There is something about your eyes
+that makes you look innocent...
+
+even when I know you're not. 🤭
+</div>
+</div>
+
+<div class="feeling" onclick="feeling(this)">
+<div class="feeling-icon">🫶</div>
+<div class="feeling-title">your presence</div>
+<div class="feeling-secret">
+You don't even have to say anything.
+
+Sometimes knowing you're there
+is enough.
+</div>
+</div>
+
+<div class="feeling" onclick="feeling(this)">
+<div class="feeling-icon">🌸</div>
+<div class="feeling-title">your little ways</div>
+<div class="feeling-secret">
+It's the tiny things you probably
+don't even notice about yourself
+that make you so lovable.
+</div>
+</div>
+
+<div class="feeling" onclick="feeling(this)">
+<div class="feeling-icon">🤍</div>
+<div class="feeling-title">your place</div>
+<div class="feeling-secret">
+Somewhere along the way,
+you stopped feeling like
+"someone I know"
+
+and started feeling like
+"someone I never want to lose."
+</div>
+</div>
+
+</div>
+
+<button class="next" onclick="go('p5')">
+okay... one more secret 🌷
+</button>
+
+</div>
+</section>
+
+
+<!-- =====================================================
+     5 — WORDS
+===================================================== -->
+
+<section class="part hidden" id="p5">
+
+<div class="container">
+
+<div class="tag">put these together</div>
+
+<h2>
+choose the words
+<span>that belong.</span>
+</h2>
+
+<div class="words">
+
+<div class="word" onclick="word(this,'you')">you</div>
+<div class="word" onclick="word(this,'are')">are</div>
+<div class="word" onclick="word(this,'my')">my</div>
+<div class="word" onclick="word(this,'favourite')">favourite</div>
+<div class="word" onclick="word(this,'little')">little</div>
+<div class="word" onclick="word(this,'piece')">piece</div>
+<div class="word" onclick="word(this,'of')">of</div>
+<div class="word" onclick="word(this,'happiness')">happiness</div>
+
+</div>
+
+<div class="word-result" id="wordResult"></div>
+
+<button class="next" onclick="go('p6')">
+I think you know now... 🩷
+</button>
+
+</div>
+</section>
+
+
+<!-- =====================================================
+     6 — NOTES
+===================================================== -->
+
+<section class="part hidden" id="p6">
+
+<div class="container">
+
+<div class="tag">read between the lines</div>
+
+<h2>
+things I would
+<span>never say first.</span>
+</h2>
+
+<div class="notes">
+
+<div class="note" onclick="note(this)">
+<span>01 —</span> I notice when you're gone.
+<div class="note-hidden">
+Even if I don't say it,
+your absence feels different.
+</div>
+</div>
+
+<div class="note" onclick="note(this)">
+<span>02 —</span> I like hearing from you.
+<div class="note-hidden">
+Sometimes your name appearing
+on my screen is enough to make
+me smile.
+</div>
+</div>
+
+<div class="note" onclick="note(this)">
+<span>03 —</span> I care more than I show.
+<div class="note-hidden">
+I can joke about everything,
+but when it comes to you,
+my heart gets serious.
+</div>
+</div>
+
+<div class="note" onclick="note(this)">
+<span>04 —</span> You're special to me.
+<div class="note-hidden">
+Not because you're perfect.
+
+Because you're you.
+
+And somehow,
+that's more than enough.
+</div>
+</div>
+
+</div>
+
+<button class="next" onclick="go('p7')">
+there's a heart waiting... ♡
+</button>
+
+</div>
+</section>
+
+
+<!-- =====================================================
+     7 — HEART
+===================================================== -->
+
+<section class="part hidden" id="p7">
+
+<div class="container">
+
+<div class="tag">tap gently</div>
+
+<h2>
+I kept one tiny
+<span>thing here.</span>
+</h2>
+
+<div class="big-click-heart" onclick="heartClick()">
+<div id="heart">♡</div>
+</div>
+
+<div class="heart-result" id="heartResult"></div>
+
+<button class="next hidden" id="heartNext" onclick="go('p8')">
+keep going, favourite person 🤍
+</button>
+
+</div>
+</section>
+
+
+<!-- =====================================================
+     8 — LITTLE QUESTION
+===================================================== -->
+
+<section class="part hidden" id="p8">
+
+<div class="container">
+
+<div class="tag">be honest</div>
+
+<h2>
+do you know how
+<span>special you are?</span>
+</h2>
+
+<div style="
+max-width:650px;
+margin:40px auto;
+padding:40px 25px;
+border-radius:35px;
+background:rgba(255,255,255,.72);
+">
+
+<p class="text">
+Because I don't think you realise
+how easily you make someone's day
+better just by being there.
+</p>
+
+<button class="next" onclick="go('p9')">
+maybe I'll explain it properly 💌
+</button>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- =====================================================
+     9 — LONG ROMANTIC TYPING MESSAGE
+===================================================== -->
+
+<section class="part hidden" id="p9">
+
+<div class="container">
+
+<div class="tag">read this slowly</div>
+
+<div class="letter">
+
+<div class="letter-title">
+for the boy who became my favourite person ♡
+</div>
+
+<div class="typing" id="typing"></div>
+
+<button class="next hidden" id="letterNext" onclick="go('p10')">
+there's still one last secret... 🌙
+</button>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- =====================================================
+     10 — SUSPENSE
+===================================================== -->
+
+<section class="part hidden" id="p10">
+
+<div class="container">
+
+<div class="tag">almost there</div>
+
+<h2>
+wait...
+<span>don't leave yet.</span>
+</h2>
+
+<p class="text">
+
+I saved the most personal part
+for the very end.
+
+And no...
+
+you cannot skip it.
+
+Because this one is actually hidden.
+
+</p>
+
+<div style="
+font-size:48px;
+margin:30px;
+color:#df91b1;
+">
+✦　✧　♡　✧　✦
+</div>
+
+<button class="next" onclick="go('p11')">
+open the hidden door 🔐
+</button>
+
+</div>
+</section>
+
+
+<!-- =====================================================
+     11 — LOCK
+===================================================== -->
+
+<section class="part hidden" id="p11">
+
+<div class="container">
+
+<div class="tag">private</div>
+
+<h2>
+one last little
+<span>secret.</span>
+</h2>
+
+<div class="lock-box">
+
+<div class="lock-icon">🔐</div>
+
+<p class="text">
+This part isn't supposed to open
+for everyone.
+
+It needs a password.
+
+And I think you know exactly
+what it is.
+</p>
+
+<input
+class="password"
+id="password"
+placeholder="type the secret here..."
+>
+
+<br>
+
+<button class="next" onclick="unlock()">
+unlock my secret ♡
+</button>
+
+<div class="lock-message" id="lockMessage"></div>
+
+</div>
+
+</div>
+</section>
+
+
+<!-- =====================================================
+     12 — HIDDEN MONO
+===================================================== -->
+
+<section class="part final hidden" id="p12">
+
+<div class="container">
+
+<div class="monkey">
+🐒
+</div>
+
+<div class="tag">
+you actually found it
+</div>
+
+<h1>
+U R MY
+<span>fav Mono.</span>
+</h1>
+
+<div class="final-message">
+
+Okay...
+
+this is the part I didn't want
+to hide behind jokes anymore.
+
+You are my favourite Mono.
+
+My favourite person to annoy.
+
+My favourite person to tell
+random things to.
+
+My favourite notification.
+
+My favourite smile.
+
+My favourite comfort.
+
+And honestly...
+
+one of my favourite feelings.
+
+You have this really strange way
+of becoming important without
+even trying.
+
+You don't have to do anything
+extraordinary.
+
+Sometimes just talking to you
+is enough to make an ordinary day
+feel a little prettier.
+
+And I hope you know...
+
+I don't care about you because
+you're perfect.
+
+I care because you're you.
+
+The silly you.
+
+The annoying you.
+
+The caring you.
+
+The version of you that makes me
+laugh when I wasn't even trying
+to smile.
+
+The version of you that somehow
+became a little piece of my heart.
+
+<br><br>
+
+If I could give you one thing,
+it wouldn't be anything expensive.
+
+I'd give you the ability to see
+yourself through my eyes...
+
+just for a minute.
+
+Because maybe then you'd finally
+understand why I think you're
+so incredibly special.
+
+<br><br>
+
+You deserve to know that someone
+is genuinely happy that you exist.
+
+And for me...
+
+that someone is me.
+
+So yes.
+
+You are my favourite Mono.
+
+And maybe I'll never find the
+perfect words for everything
+I feel...
+
+but I'll always have this little
+corner of the internet reminding
+you.
+
+<span style="color:#dc86a8;">
+You are loved.
+
+You are special.
+
+And you are very, very dear to me.
+</span>
+
+<span class="big">
+I LOVE YOU SOOOO MUCH
+</span>
+
+</div>
+
+<div class="flowers">
+🤍　💐　🤍
+</div>
+
+<p style="
+margin-top:20px;
+font-size:14px;
+color:#9a788b;
+">
+made with a little too much love ♡
+</p>
+
+</div>
+</section>
+
+
+<script>
+
+/* SPARKLES */
+
+const sparkleBox=document.getElementById("sparkles");
+
+const symbols=["✦","✧","♡","⋆"];
+
+for(let i=0;i<45;i++){
+
+    const s=document.createElement("div");
+
+    s.className="sparkle";
+
+    s.textContent=
+    symbols[Math.floor(Math.random()*symbols.length)];
+
+    s.style.left=Math.random()*100+"vw";
+    s.style.top=Math.random()*100+"vh";
+    s.style.fontSize=(8+Math.random()*13)+"px";
+    s.style.animationDelay=Math.random()*3+"s";
+
+    sparkleBox.appendChild(s);
+}
+
+
+/* NEXT PAGE */
+
+function go(id){
+
+    const page=document.getElementById(id);
+
+    page.classList.remove("hidden");
+    page.classList.add("show");
+
+    setTimeout(()=>{
+        page.scrollIntoView({
+            behavior:"smooth"
+        });
+    },100);
+
+    if(id==="p9"){
+        startTyping();
+    }
+}
+
+
+/* CHOICE */
+
+function choice(type){
+
+    const result=document.getElementById("choiceResult");
+
+    if(type==="right"){
+
+        result.innerHTML=
+        "correct. you were never just someone. 🩷";
+
+        setTimeout(()=>{
+            go("p3");
+        },1000);
+
+    }else{
+
+        result.innerHTML=
+        "hmm... try again. you know better than that. 🤭";
+
+    }
+}
+
+
+/* CARDS */
+
+function card(element){
+
+    element.classList.toggle("open");
+
+}
+
+
+/* FEELINGS */
+
+function feeling(element){
+
+    element.classList.toggle("open");
+
+}
+
+
+/* WORDS */
+
+let selected=[];
+
+function word(element,value){
+
+    element.classList.toggle("active");
+
+    if(element.classList.contains("active")){
+        selected.push(value);
+    }else{
+        selected=selected.filter(x=>x!==value);
+    }
+
+    document.getElementById("wordResult")
+    .textContent=selected.join(" ");
+}
+
+
+/* NOTES */
+
+function note(element){
+
+    element.classList.toggle("open");
+
+}
+
+
+/* HEART */
+
+let heartDone=false;
+
+function heartClick(){
+
+    if(heartDone)return;
+
+    heartDone=true;
+
+    document.getElementById("heart")
+    .textContent="♥";
+
+    document.getElementById("heartResult")
+    .innerHTML=
+    "There... that's a tiny piece of my heart I kept here for you. 🤍";
+
+    document.getElementById("heartNext")
+    .classList.remove("hidden");
+}
+
+
+/* TYPING MESSAGE */
+
+let started=false;
+
+const message=`
+
+I don't really know when it happened.
+
+There wasn't one huge moment.
+
+No dramatic beginning.
+
+No perfect little scene.
+
+You just slowly became someone I started caring about a little more than I expected.
+
+First it was the conversations.
+
+Then the jokes.
+
+Then the random little things.
+
+And somewhere between all of those ordinary moments...
+
+you became one of the people my heart feels safest with.
+
+I like talking to you.
+
+I like making you laugh.
+
+I like knowing how your day went.
+
+I like the stupid conversations that make absolutely no sense.
+
+I like the way you can turn a completely normal moment into something I remember later with a smile.
+
+And honestly...
+
+I like you.
+
+More than I probably know how to explain.
+
+You have become one of those people whose presence feels different.
+
+When you're around, things feel a little lighter.
+
+When you're happy, I want to know why.
+
+When you're quiet, I notice.
+
+When you disappear, I notice that too.
+
+And when your name appears on my screen...
+
+I still get that tiny little smile.
+
+The kind you don't plan.
+
+The kind that just happens.
+
+I don't know what the future will look like.
+
+I don't know where life will take us.
+
+But I do know that right now,
+in this little moment of my life,
+
+I'm really grateful that I got to know you.
+
+And if I could make one wish for you...
+
+I'd wish that you could see yourself the way I see you.
+
+Not through your insecurities.
+
+Not through your bad days.
+
+Not through the things you think aren't enough.
+
+But through the eyes of someone who genuinely thinks you're beautiful in the way you exist.
+
+Your heart.
+
+Your smile.
+
+Your stupid little habits.
+
+Your kindness.
+
+Your presence.
+
+All those tiny pieces that make you...
+
+you.
+
+So if you ever wonder whether you're special to someone...
+
+please remember this page.
+
+Because I made an entire little world just to tell you something I couldn't fit into one normal message.
+
+You matter to me.
+
+More than you probably realise.
+
+And maybe that's the simplest way I can say it.
+
+I'm really, really glad it's you.
+
+`;
+
+function startTyping(){
+
+    if(started)return;
+
+    started=true;
+
+    const box=document.getElementById("typing");
+
+    let i=0;
+
+    function type(){
+
+        if(i<message.length){
+
+            box.textContent+=message.charAt(i);
+
+            i++;
+
+            setTimeout(type,25);
+
+        }else{
+
+            document.getElementById("letterNext")
+            .classList.remove("hidden");
+
+        }
+
+    }
+
+    type();
+}
+
+
+/* PASSWORD */
+
+function unlock(){
+
+    const input=document.getElementById("password");
+
+    const value=input.value.trim().toLowerCase();
+
+    const msg=document.getElementById("lockMessage");
+
+    if(value==="yourheart"){
+
+        msg.innerHTML=
+        "🔓 unlocked... welcome to the secret. 🤍";
+
+        setTimeout(()=>{
+            go("p12");
+        },1200);
+
+    }else{
+
+        msg.innerHTML=
+        "not quite... think with your heart. ♡";
+
+        input.value="";
+
+    }
+}
+
+
+document.getElementById("password")
+.addEventListener("keydown",function(e){
+
+    if(e.key==="Enter"){
+        unlock();
+    }
+
+});
+
+
+/* FLOATING HEARTS */
+
+function floating(){
+
+    const x=document.createElement("div");
+
+    x.textContent=
+    ["♡","🩷","✨","🌸","🎀"][Math.floor(Math.random()*5)];
+
+    x.style.position="fixed";
+    x.style.left=Math.random()*100+"vw";
+    x.style.bottom="-30px";
+    x.style.fontSize=(14+Math.random()*15)+"px";
+    x.style.pointerEvents="none";
+    x.style.zIndex="10";
+
+    x.style.animation=
+    "float 8s linear forwards";
+
+    document.body.appendChild(x);
+
+    setTimeout(()=>{
+        x.remove();
+    },8000);
+}
+
+const style=document.createElement("style");
+
+style.innerHTML=`
+
+@keyframes float{
+
+    from{
+        transform:translateY(0) rotate(0);
+        opacity:0;
+    }
+
+    15%{
+        opacity:.8;
+    }
+
+    to{
+        transform:translateY(-110vh) rotate(360deg);
+        opacity:0;
+    }
+
+}
+`;
+
+document.head.appendChild(style);
+
+setInterval(floating,1000);
+
+</script>
+
+</body>
+</html>
+```
